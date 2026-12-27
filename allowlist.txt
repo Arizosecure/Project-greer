@@ -1,0 +1,22 @@
+# Entries here are never added to domains.txt or ip-adresses.txt, and are
+# removed from them the next time scripts/update_lists.py runs.
+#
+# One domain or IPv4 address per line. Matches are exact: listing example.com
+# does not cover www.example.com or other subdomains.
+
+# Public DNS
+1.1.1.1
+
+# Content delivery networks
+akadns.net
+akamai.net
+
+# Business and consumer services
+api.binance.com
+hubspot.com
+salesforce.com
+t.co
+
+# Shared Google hosts
+79.docs.google.com
+padlet-uploads.storage.googleapis.com

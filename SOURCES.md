@@ -1,6 +1,6 @@
 # Data sources
 
-Third-party data added to this project on 2026-12-27.
+Third-party data used in this project since 2026-12-27.
 
 | Source | Added to | Selection | License |
 | --- | --- | --- | --- |
@@ -9,8 +9,18 @@ Third-party data added to this project on 2026-12-27.
 | [Scam Blocklist by DurableNapkin](https://github.com/durablenapkin/scamblocklist) | `domains.txt` | All entries | MIT |
 
 Entries matching selected [MISP warning lists](https://github.com/MISP/misp-warninglists) (popular sites, public DNS,
-CDN and other shared service ranges), public suffixes, and `.gov`, `.edu` and `.mil` hosts were left out to reduce
-false positives. Entries already in the project before this date were not changed or rechecked.
+CDN and other shared service ranges), public suffixes, and `.gov`, `.edu` and `.mil` hosts are left out to reduce
+false positives. Entries that were in the project before this date have not been rechecked, apart from the ones
+removed through `allowlist.txt`.
+
+## Automatic updates
+
+The **Update threat lists** workflow runs `scripts/update_lists.py` every Monday and commits any new entries. It can
+also be started by hand from the repository's Actions tab.
+
+- To unblock something, add it to `allowlist.txt`. The next run removes it and keeps it out.
+- If a feed is missing, unusually small, or adds an unusually large number of entries, the run fails and nothing changes.
+- Entries are only added. Ones that drop out of a feed stay in the lists.
 
 ## License notices
 
